@@ -3,6 +3,7 @@ import cors from "@fastify/cors";
 import { env } from "./config/env";
 import { registerHealthRoutes } from "./routes/health";
 import { registerCoreProxyRoutes } from "./routes/coreProxy";
+import { registerSalesWorkspaceRoutes } from "./routes/salesWorkspace";
 
 async function buildServer() {
   const app = Fastify({
@@ -16,6 +17,7 @@ async function buildServer() {
   });
 
   await registerHealthRoutes(app);
+  await registerSalesWorkspaceRoutes(app);
   await registerCoreProxyRoutes(app);
 
   return app;

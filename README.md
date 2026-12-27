@@ -1,6 +1,6 @@
 # erp-manager-bff
 
-BFF em Node (Fastify + TypeScript). Expõe `GET /api/health` e repassa `/api/v1/*` para o core configurado em `CORE_BASE_URL`.
+BFF em Node (Fastify + TypeScript). Expõe `GET /api/health`, agrega `GET /api/v1/sales/:id/workspace` e repassa o demais `/api/v1/*` para o core (`CORE_BASE_URL`).
 
 ## Pré-requisitos
 
@@ -47,6 +47,7 @@ npm run typecheck
 ```bash
 curl http://localhost:3000/api/health
 curl "http://localhost:3000/api/v1/customers?page=0&size=20"
+curl http://localhost:3000/api/v1/sales/{id}/workspace
 ```
 
 Com o core fora do ar, rotas `/api/v1/*` retornam **502**.
