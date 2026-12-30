@@ -42,10 +42,23 @@ npm start
 npm run typecheck
 ```
 
+## Documentação OpenAPI
+
+O contrato fica em `src/static/openapi.yaml` (mesmo padrão do erp-manager-core: arquivo estático como fonte da verdade).
+
+Com o BFF rodando:
+
+| URL | Descrição |
+|-----|-----------|
+| [http://localhost:3000/openapi.yaml](http://localhost:3000/openapi.yaml) | Especificação OpenAPI 3 |
+| [http://localhost:3000/swagger-ui.html](http://localhost:3000/swagger-ui.html) | Redireciona para o Swagger UI |
+| [http://localhost:3000/swagger-ui/](http://localhost:3000/swagger-ui/) | Swagger UI |
+
 ## Testar
 
 ```bash
 curl http://localhost:3000/api/health
+curl http://localhost:3000/openapi.yaml
 curl "http://localhost:3000/api/v1/customers?page=0&size=20"
 curl http://localhost:3000/api/v1/sales/{id}/workspace
 ```
